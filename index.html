@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gisselle Details</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #fff0f5;
+}
+
+header {
+    background: #e91e63;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 26px;
+}
+
+.portada img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+.info {
+    text-align: center;
+    padding: 10px;
+    font-weight: bold;
+}
+
+.categorias {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+}
+
+.categorias button {
+    border: none;
+    padding: 10px;
+    border-radius: 20px;
+    background: #e91e63;
+    color: white;
+    cursor: pointer;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    padding: 15px;
+}
+
+.producto {
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.producto:hover {
+    transform: scale(1.03);
+}
+
+.producto img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+.precio {
+    color: #e91e63;
+    font-weight: bold;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 8px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+    text-decoration: none;
+}
+
+#visor {
+    display: none;
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    justify-content:center;
+    align-items:center;
+}
+
+#visor img {
+    max-width:90%;
+    max-height:90%;
+    border-radius:10px;
+}
+</style>
+
+<script>
+function filtrar(categoria){
+    let productos=document.querySelectorAll(".producto");
+    productos.forEach(p=>{
+        if(categoria==="todos"){
+            p.style.display="block";
+        }else{
+            p.style.display=p.classList.contains(categoria)?"block":"none";
+        }
+    });
+}
+
+function verImagen(src){
+    document.getElementById("visor").style.display="flex";
+    document.getElementById("imagen-grande").src=src;
+}
+
+function cerrarVisor(){
+    document.getElementById("visor").style.display="none";
+}
+</script>
+</head>
+
+<body>
+
+<header>💐 Gisselle Details</header>
+
+<div class="portada">
+<img src="portada.jpg">
+</div>
+
+<div class="info">
+Regalos únicos para momentos especiales ❤️
+</div>
+
+<div class="categorias">
+<button onclick="filtrar('todos')">Todos</button>
+<button onclick="filtrar('flores')">Flores</button>
+<button onclick="filtrar('peluches')">Peluches</button>
+<button onclick="filtrar('cajas')">Cajas</button>
+</div>
+
+<div class="container">
+
+<!-- GENERADOS AUTOMÁTICOS -->
+<!-- Solo asegúrate que existan producto1.jpg hasta producto17.jpg -->
+
+<script>
+let contenedor = document.currentScript.parentElement;
+
+let precios = [85,85,85,120,120,95,120,90,95,90,85,120,140,85,100,85,120];
+for(let i=1;i<=17;i++){
+    let tipo = i<=5 ? "flores" : (i<=11 ? "peluches" : "cajas");
+
+    contenedor.innerHTML += `
+    <div class="producto ${tipo}">
+        <img src="producto${i}.jpg" onclick="verImagen(this.src)">
+        <h3>Producto especial 💐</h3>
+        <p class="precio">S/ ${precios[i-1]}</p>
+        <a class="btn" href="https://wa.me/51971060461?text=Hola,%20vi%20tu%20página%20y%20quiero%20información%20del%20producto%20${i}%20💐" target="_blank">
+        Pedir por WhatsApp
+        </a>
+    </div>
+    `;
+}
+</script>
+</div>
+
+<a class="whatsapp" href="https://wa.me/51971060461?text=Hola,%20quiero%20información">💬</a>
+
+<div id="visor" onclick="cerrarVisor()">
+<img id="imagen-grande">
+</div>
+
+</body>
+</html>
