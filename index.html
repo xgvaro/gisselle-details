@@ -156,6 +156,11 @@ function cerrarVisor(){
 Regalos únicos para momentos especiales ❤️
 </div>
 
+<div class="info" style="font-size: 13px; color: #777;">
+*Algunos productos pueden incluir accesorios decorativos.  
+El perfume mostrado es referencial y no está incluido.*
+</div>
+
 <div class="categorias">
 <button onclick="filtrar('todos')">Todos</button>
 <button onclick="filtrar('flores')">Flores</button>
@@ -180,13 +185,14 @@ for(let i=1;i<=17;i++){
         <img src="producto${i}.jpg" onclick="verImagen(this.src)">
         <h3>Producto especial 💐</h3>
         <p class="precio">S/ ${precios[i-1]}</p>
-        <a class="btn" href="https://wa.me/51971060461?text=Hola,%20vi%20tu%20página%20y%20quiero%20información%20del%20producto%20${i}%20💐" target="_blank">
+        <a class="btn" href="#" onclick="pedirProducto(${i})">
         Pedir por WhatsApp
         </a>
     </div>
     `;
 }
 </script>
+
 </div>
 
 <a class="whatsapp" href="https://wa.me/51971060461?text=Hola,%20quiero%20información">💬</a>
@@ -194,6 +200,25 @@ for(let i=1;i<=17;i++){
 <div id="visor" onclick="cerrarVisor()">
 <img id="imagen-grande">
 </div>
+
+<script>
+
+function pedirProducto(numero){
+
+    let linkImagen = `https://xgvaro.github.io/gisselle-details/producto${numero}.jpg`;
+
+    let mensaje = `Hola 😊 estoy interesado en el producto ${numero} 💐\n\n📸 Imagen del producto:\n${linkImagen}`;
+
+    // SOLO producto 16
+    if(numero == 16){
+        mensaje += "\n\n⚠️ El perfume se vende por separado.\n¿Desea agregar perfume?";
+    }
+
+    let url = "https://wa.me/51971060461?text=" + encodeURIComponent(mensaje);
+
+    window.open(url, "_blank");
+}
+</script>
 
 </body>
 </html>
