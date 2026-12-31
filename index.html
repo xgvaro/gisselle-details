@@ -19,6 +19,10 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
 #visor{position:fixed;inset:0;background:#000e;z-index:15;display:flex;align-items:center;justify-content:center;padding:20px}#visor[hidden]{display:none}#visor img,#visor video{max-width:95%;max-height:90vh;object-fit:contain;border-radius:10px}#visor video{height:90vh;height:90dvh;width:auto;background:#161014}#visor [hidden]{display:none}#cerrar{z-index:2}#cerrar{position:absolute;top:15px;right:15px;background:#fff;color:#222;font-size:22px}
 .editor{max-width:1150px;margin:20px auto 10px;background:white;border:1px solid var(--line);border-radius:15px;padding:clamp(12px,3vw,25px);box-shadow:0 8px 25px #d33f7b15}.editor[hidden],#abrirEditor[hidden]{display:none}.editor h2{margin:0 0 7px;color:var(--dark)}.editor p{line-height:1.45}.editor .muted{color:#795866;font-size:13px}.editor-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.secondary{background:#fce3ed;color:#8b1741}.outline{background:white;color:var(--dark);border:1px solid var(--line)}.danger{background:#fff0ef;color:#a82037;border:1px solid #f1c9ce}.editor-grid{display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,2fr);gap:18px;margin-top:20px}.editor-list{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px}.list-button{display:block;width:100%;text-align:left;border-radius:7px;margin:3px 0;background:#fff;color:var(--ink);padding:10px;overflow-wrap:anywhere}.list-button.active{background:#fce1ec;color:var(--dark);font-weight:bold}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:bold}.field.wide{grid-column:1/-1}.field input,.field select{width:100%;min-width:0;border:1px solid #d9c5ce;background:#fff;border-radius:7px;padding:10px;color:var(--ink)}.drop{display:block;border:2px dashed #eab1c7;background:#fff7fa;text-align:center;border-radius:10px;padding:20px 10px;cursor:pointer;color:var(--dark);margin:12px 0}.drop.dragging{border-color:var(--pink);background:#ffe1ed}.drop input{position:absolute;width:1px;height:1px;opacity:0}.drop:focus-within{outline:3px solid #b4407a}.drop strong{display:block;margin-bottom:6px}.media-edit{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.media-tile{border:1px solid var(--line);border-radius:10px;padding:7px;min-width:0}.media-tile .media-frame{aspect-ratio:4/3}.media-tile .file-name{font-size:11px;overflow-wrap:anywhere;margin:6px 0}.media-tile .actions{gap:4px}.media-tile button{padding:6px 9px;font-size:12px;border-radius:6px}.status{background:#fceaf1;border-radius:8px;padding:10px 12px;font-size:13px;color:#7b1740;margin-top:12px;overflow-wrap:anywhere}.cover-controls{border-top:1px solid var(--line);padding-top:14px;margin-top:20px}.cover-controls h3{margin:0}.cover-preview{max-width:180px;max-height:85px;object-fit:contain;display:block;margin:10px 0}.editor-entry{text-align:center;margin:12px}.editor-entry button{background:white;color:var(--dark);border:1px solid var(--line)}.empty{grid-column:1/-1;text-align:center;color:#795866;padding:25px}.hint{font-size:12px;color:#795866}
 @media(max-width:650px){.editor{margin:12px 8px}.editor-grid{grid-template-columns:1fr}.editor-list{max-height:180px}.form-grid{grid-template-columns:1fr}.container{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:10px}.producto{padding:7px}.producto h3{font-size:14px}.btn{font-size:12px}.categorias button{padding:9px 12px}.whatsapp{bottom:12px;right:12px}}
+/* Belleza: controles compartidos entre la vista del cliente y la administración */
+.categorias button[hidden],.beauty-subnav[hidden],.beauty-type-field[hidden],#perfume-field[hidden]{display:none!important}
+.beauty-subnav{padding-top:0;gap:7px}.beauty-subnav button{border-radius:9px;background:#fff;border:1px solid var(--line);color:var(--dark);font-size:14px}
+.beauty-settings{border:1px solid var(--line);background:#fff8fb;border-radius:12px;padding:14px 16px;margin:16px 0 8px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.beauty-settings strong{display:block;color:var(--dark);font-size:16px}.beauty-settings p{font-size:14px;margin:4px 0 0;color:#795866}.beauty-switch{display:flex;align-items:center;gap:9px;font-weight:bold;color:var(--dark);cursor:pointer}.beauty-switch input{appearance:none;width:44px;height:24px;border-radius:16px;background:#a8a0a5;position:relative;cursor:pointer;margin:0;transition:background .15s}.beauty-switch input:before{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;left:3px;top:3px;transition:transform .15s}.beauty-switch input:checked{background:var(--pink)}.beauty-switch input:checked:before{transform:translateX(20px)}.beauty-switch input:focus-visible{outline:3px solid #b4407a;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -35,8 +39,9 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
     <div id="detalle"><div class="form-grid">
       <label class="field wide">Nombre del producto<input id="nombre" maxlength="120" placeholder="Ej. Ramo de rosas"></label>
       <label class="field">Precio (S/)<input id="precio" type="number" min="0" max="999999" step="0.01"></label>
-      <label class="field">Categoría<select id="categoria"><option value="flores">Flores</option><option value="peluches">Peluches</option><option value="cajas">Cajas</option></select></label>
-      <label class="field wide"><span><input type="checkbox" id="perfume" style="width:auto"> Indicar que el perfume se vende por separado</span></label>
+      <label class="field">Categoría<select id="categoria"><option value="flores">Flores</option><option value="peluches">Peluches</option><option value="cajas">Cajas</option><option value="belleza">Belleza y cuidado personal</option></select></label>
+      <label class="field beauty-type-field" id="beauty-type-field" hidden>Tipo de belleza<select id="beauty-type"><option value="colonias">Perfumes y colonias</option><option value="desodorantes">Desodorantes</option><option value="labiales">Labiales</option><option value="maquillaje">Maquillaje</option><option value="cuidado">Cuidado personal</option><option value="otros">Otros</option></select></label>
+      <label class="field wide" id="perfume-field"><span><input type="checkbox" id="perfume" style="width:auto"> Indicar que el perfume se vende por separado</span></label>
     </div>
     <label class="drop" id="zona"><strong>＋ Añadir fotos o videos</strong><span class="hint">Haz clic o arrastra varios archivos · JPG, PNG, WebP, GIF, MP4 o WebM</span><input id="archivos" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.gif,.mp4,.webm"></label>
     <div class="media-edit" id="mediaEditar"></div>
@@ -44,7 +49,8 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
   </div>
   <div class="cover-controls"><h3>Portada de la tienda</h3><img id="portadaEdit" class="cover-preview" alt="Vista previa de portada"><label class="field">Cambiar portada <input id="archivoPortada" type="file" accept=".jpg,.jpeg,.png,.webp,.gif"></label></div>
 </section>
-<nav class="categorias" aria-label="Categorías"><button data-filtro="todos" aria-pressed="true">Todos</button><button data-filtro="flores" aria-pressed="false">Flores</button><button data-filtro="peluches" aria-pressed="false">Peluches</button><button data-filtro="cajas" aria-pressed="false">Cajas</button></nav>
+<nav class="categorias" aria-label="Categorías"><button data-filtro="todos" aria-pressed="true">Todos</button><button data-filtro="flores" aria-pressed="false">Flores</button><button data-filtro="peluches" aria-pressed="false">Peluches</button><button data-filtro="cajas" aria-pressed="false">Cajas</button><button data-filtro="belleza" id="beauty-tab" aria-pressed="false" hidden>Belleza</button></nav>
+<nav id="beauty-subnav" class="categorias beauty-subnav" aria-label="Tipos de belleza" hidden></nav>
 <main id="catalogo" class="container"></main>
 <a class="whatsapp" href="https://wa.me/51971060461?text=Hola,%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">💬</a>
 <div id="visor" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button id="cerrar" aria-label="Cerrar imagen">×</button><img id="imagen-grande" alt="Imagen del producto" hidden><video id="video-grande" controls playsinline preload="none" aria-label="Video del producto" hidden></video></div>
@@ -341,17 +347,33 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
         }
       ]
     }
-  ]
+  ],
+  "beautyEnabled": false
 }</script>
 <script>
 'use strict';
 const originalHTML='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const $=id=>document.getElementById(id);
 const data=JSON.parse($('catalog-data').textContent);
+data.beautyEnabled=data.beautyEnabled===true;
 const base='https://xgvaro.github.io/gisselle-details/';
 const pending=new Map();
 let filter='todos', selected=data.products[0]?.id??null, dirty=false, editing=false;
-const names={flores:'Flores',peluches:'Peluches',cajas:'Cajas'};
+const names={flores:'Flores',peluches:'Peluches',cajas:'Cajas',belleza:'Belleza'};
+const beautyTypes={colonias:'Perfumes y colonias',desodorantes:'Desodorantes',labiales:'Labiales',maquillaje:'Maquillaje',cuidado:'Cuidado personal',otros:'Otros'};
+let beautyTypeFilter='todos';
+function beautyType(p){return Object.hasOwn(beautyTypes,p.beautyType)?p.beautyType:'otros'}
+function renderBeautyNavigation(){
+ const tab=$('beauty-tab'),sub=$('beauty-subnav');
+ tab.hidden=!data.beautyEnabled;
+ if(!data.beautyEnabled&&filter==='belleza'){filter='todos';beautyTypeFilter='todos';document.querySelectorAll('[data-filtro]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filtro==='todos')))}
+ sub.replaceChildren();
+ const types=Object.keys(beautyTypes).filter(t=>data.products.some(p=>p.category==='belleza'&&beautyType(p)===t));
+ sub.hidden=!data.beautyEnabled||filter!=='belleza'||types.length<2;
+ if(sub.hidden)return;
+ if(beautyTypeFilter!=='todos'&&!types.includes(beautyTypeFilter))beautyTypeFilter='todos';
+ for(const t of ['todos',...types]){const b=el('button','',t==='todos'?'Todos los tipos':beautyTypes[t]);b.setAttribute('aria-pressed',String(t===beautyTypeFilter));b.onclick=()=>{beautyTypeFilter=t;renderCatalog()};sub.append(b)}
+}
 const local=location.protocol==='file:';
 function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x}
 function status(txt){$('estado').textContent=txt}
@@ -367,16 +389,18 @@ function show(src){stopVideo();const img=$('imagen-grande');img.hidden=false;img
 function showVideo(path){const img=$('imagen-grande'),v=$('video-grande');img.hidden=true;img.removeAttribute('src');v.onerror=()=>{if(local&&!pending.has(path)&&v.getAttribute('src')!==base+path){v.src=base+path;v.play().catch(()=>{});return}v.onerror=null};v.hidden=false;v.src=source(path);$('visor').setAttribute('aria-label','Video del producto');$('visor').hidden=false;$('cerrar').focus();v.play().catch(()=>{})}
 function close(){$('visor').hidden=true;$('imagen-grande').hidden=true;$('imagen-grande').removeAttribute('src');stopVideo()}
 $('cerrar').onclick=close;$('visor').onclick=e=>{if(e.target===$('visor'))close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-function whatsapp(p){let msg='Hola 😊 estoy interesado en el producto '+p.id+' - '+p.name+' 💐';if(p.media[0]&&!pending.has(p.media[0].path))msg+='\n\n'+(p.media[0].kind==='video'?'🎥 Video':'📸 Imagen')+' del producto:\n'+base+encodeURI(p.media[0].path);if(p.perfume)msg+='\n\n⚠️ El perfume se vende por separado.\n¿Desea agregar perfume?';return 'https://wa.me/51971060461?text='+encodeURIComponent(msg)}
-function renderCatalog(){const root=$('catalogo');root.replaceChildren();for(const p of data.products){if(filter!=='todos'&&p.category!==filter)continue;const card=el('article','producto');let i=0;const display=el('div');const nav=el('div','media-nav');const count=el('span');function update(){display.replaceChildren(frame(p.media[i],true));count.textContent=(i+1)+' / '+p.media.length}
+function whatsapp(p){let msg='Hola 😊 estoy interesado en el producto '+p.id+' - '+p.name+' 💐';if(p.media[0]&&!pending.has(p.media[0].path))msg+='\n\n'+(p.media[0].kind==='video'?'🎥 Video':'📸 Imagen')+' del producto:\n'+base+encodeURI(p.media[0].path);if(p.perfume&&p.category!=='belleza')msg+='\n\n⚠️ El perfume se vende por separado.\n¿Desea agregar perfume?';return 'https://wa.me/51971060461?text='+encodeURIComponent(msg)}
+function renderCatalog(){renderBeautyNavigation();const root=$('catalogo');root.replaceChildren();for(const p of data.products){if(p.category==='belleza'&&!data.beautyEnabled)continue;if(filter!=='todos'&&p.category!==filter)continue;if(filter==='belleza'&&beautyTypeFilter!=='todos'&&beautyType(p)!==beautyTypeFilter)continue;const card=el('article','producto');let i=0;const display=el('div');const nav=el('div','media-nav');const count=el('span');function update(){display.replaceChildren(frame(p.media[i],true));count.textContent=(i+1)+' / '+p.media.length}
  if(p.media.length>1){const prev=el('button','','‹');prev.setAttribute('aria-label','Anterior');prev.onclick=()=>{i=(i-1+p.media.length)%p.media.length;update()};const next=el('button','','›');next.setAttribute('aria-label','Siguiente');next.onclick=()=>{i=(i+1)%p.media.length;update()};nav.append(prev,count,next)}
  update();card.append(display);if(p.media.length>1)card.append(nav);const firstVideo=p.media.findIndex(m=>m.kind==='video');if(firstVideo>=0){const watch=el('button','media-toggle','▶ Ver video');watch.setAttribute('aria-label','Ver video del producto '+p.id);watch.onclick=()=>{const m=p.media[i]?.kind==='video'?p.media[i]:p.media[firstVideo];if(m)showVideo(m.path)};card.append(watch)}card.append(el('h3','',p.name),el('p','precio','S/ '+Number(p.price).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2})));const a=el('a','btn','Pedir por WhatsApp');a.href=whatsapp(p);a.target='_blank';a.rel='noopener';card.append(a);root.append(card)}
  if(!root.children.length)root.append(el('p','empty','Por el momento no hay productos en esta categoría.'))}
-document.querySelectorAll('[data-filtro]').forEach(b=>b.onclick=()=>{filter=b.dataset.filtro;document.querySelectorAll('[data-filtro]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderCatalog()});
+document.querySelectorAll('[data-filtro]').forEach(b=>b.onclick=()=>{filter=b.dataset.filtro;beautyTypeFilter='todos';document.querySelectorAll('[data-filtro]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderCatalog()});
 function mark(){dirty=true;status('Tienes cambios sin descargar. Cuando termines, pulsa Descargar cambios (.zip).')}
-function renderList(){const list=$('lista');list.replaceChildren();for(const p of data.products){const b=el('button','list-button'+(p.id===selected?' active':''),p.id+' · '+p.name+' · S/ '+p.price);b.onclick=()=>{selected=p.id;renderEditor()};list.append(b)}}
+function renderBeautyStatus(){const toggle=$('beauty-enabled');if(!toggle)return;toggle.checked=data.beautyEnabled;const count=data.products.filter(p=>p.category==='belleza').length;$('beauty-state').textContent=(data.beautyEnabled?'Visible al publicar':'Oculta al publicar')+' · '+count+' producto'+(count===1?'':'s')}
+function categoryFields(p){const isBeauty=p.category==='belleza';$('beauty-type-field').hidden=!isBeauty;$('perfume-field').hidden=isBeauty;$('beauty-type').value=beautyType(p)}
+function renderList(){renderBeautyStatus();const list=$('lista');list.replaceChildren();for(const p of data.products){const b=el('button','list-button'+(p.id===selected?' active':''),p.id+' · '+p.name+' · S/ '+p.price+(p.category==='belleza'?' · Belleza'+(!data.beautyEnabled?' (oculta)':''):''));b.onclick=()=>{selected=p.id;renderEditor()};list.append(b)}}
 function renderMedia(){const p=chosen(),root=$('mediaEditar');root.replaceChildren();if(!p)return;p.media.forEach((m,i)=>{const tile=el('div','media-tile');tile.append(frame(m),el('p','file-name',(m.kind==='video'?'🎥 ':'📷 ')+m.path));const acts=el('div','actions');const first=el('button','secondary',i===0?'Principal':'Hacer principal');first.disabled=i===0;first.onclick=()=>{p.media.unshift(p.media.splice(i,1)[0]);changed()};const remove=el('button','danger','Quitar');remove.onclick=()=>{p.media.splice(i,1);changed()};acts.append(first,remove);tile.append(acts);root.append(tile)})}
-function renderEditor(){renderList();const p=chosen();$('detalle').hidden=!p;if(!p)return;$('nombre').value=p.name;$('precio').value=p.price;$('categoria').value=p.category;$('perfume').checked=!!p.perfume;renderMedia()}
+function renderEditor(){renderList();const p=chosen();$('detalle').hidden=!p;if(!p)return;$('nombre').value=p.name;$('precio').value=p.price;$('categoria').value=p.category;$('perfume').checked=!!p.perfume;categoryFields(p);renderMedia()}
 function changed(){mark();renderMedia();renderList();renderCatalog()}
 function editMode(){editing=true;$('editor').hidden=false;$('abrirEditor').hidden=true;renderEditor();cover()}
 function preview(){editing=false;$('editor').hidden=true;$('abrirEditor').hidden=false;renderCatalog()}
@@ -385,7 +409,9 @@ $('nuevo').onclick=()=>{const id=Math.max(data.nextId||1,...data.products.map(p=
 $('eliminar').onclick=()=>{const p=chosen();if(!p||!confirm('¿Eliminar '+p.name+' del catálogo?'))return;data.products=data.products.filter(x=>x!==p);selected=data.products[0]?.id??null;mark();renderEditor();renderCatalog()};
 $('nombre').oninput=()=>{const p=chosen();if(!p)return;p.name=$('nombre').value;mark();renderList();renderCatalog()};
 $('precio').oninput=()=>{const p=chosen();if(!p||$('precio').value===''||!$('precio').validity.valid)return;p.price=Number($('precio').value);mark();renderList();renderCatalog()};
-$('categoria').onchange=()=>{chosen().category=$('categoria').value;mark();renderCatalog()};
+$('categoria').onchange=()=>{const p=chosen();if(!p)return;p.category=$('categoria').value;if(p.category==='belleza'&&!Object.hasOwn(beautyTypes,p.beautyType))p.beautyType='otros';categoryFields(p);mark();renderList();renderCatalog()};
+$('beauty-type').onchange=()=>{const p=chosen();if(!p)return;p.beautyType=$('beauty-type').value;mark();renderList();renderCatalog()};
+if($('beauty-enabled'))$('beauty-enabled').onchange=()=>{data.beautyEnabled=$('beauty-enabled').checked;mark();renderBeautyStatus();renderList();renderCatalog()};
 $('perfume').onchange=()=>{chosen().perfume=$('perfume').checked;mark();renderCatalog()};
 function addFile(file,onlyImage=false){const ext=(file.name.match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase();const img=['jpg','jpeg','png','webp','gif'].includes(ext),vid=['mp4','webm'].includes(ext);if(!img&&(!vid||onlyImage))throw Error(file.name+': formato no admitido');if(file.size>24*1024*1024)throw Error(file.name+': supera 24 MB. Reduce su tamaño antes de subir a GitHub.');const unique=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);const path='media-'+unique+'.'+ext;pending.set(path,{file,url:URL.createObjectURL(file)});return {kind:img?'image':'video',path}}
 function addMany(files){const p=chosen();if(!p)return;let errors=[],added=0;for(const file of files){try{p.media.push(addFile(file));added++}catch(e){errors.push(e.message)}}if(added)changed();if(errors.length)status(errors.join(' · ')+(added?' · Archivos válidos añadidos.':''))}
