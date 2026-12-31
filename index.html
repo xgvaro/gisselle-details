@@ -14,9 +14,9 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
 .categorias button[aria-pressed="true"]{background:var(--dark);box-shadow:0 0 0 2px white,0 0 0 3px var(--dark)}
 .container{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:15px;padding:15px;max-width:1300px;margin:auto}
 .producto{background:white;border-radius:12px;padding:10px;text-align:center;box-shadow:0 3px 10px #00000013;min-width:0}.producto h3{font-size:17px;margin:13px 0 8px;overflow-wrap:anywhere}.producto[hidden]{display:none}
-.media-frame{position:relative;aspect-ratio:4/3;background:#f4e9ed;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}.media-frame img,.media-frame video{width:100%;height:100%;object-fit:cover;display:block}.media-frame img{cursor:zoom-in}.media-frame video{object-fit:contain;background:#231b20}.placeholder{padding:12px;color:#755e68;font-size:13px}.media-nav{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:7px;font-size:12px;color:#795866}.media-nav button{padding:5px 12px;background:#f7dce7;color:#80123d;border-radius:8px}.precio{color:var(--pink);font-weight:bold}.btn{display:inline-block;margin:4px 0 5px;background:var(--green);border-radius:5px;padding:10px 12px}
+.media-frame{position:relative;aspect-ratio:4/3;background:#f4e9ed;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}.media-frame img,.media-frame video{width:100%;height:100%;object-fit:cover;display:block}.media-frame img{cursor:zoom-in}.media-frame video{object-fit:contain;background:#231b20}.placeholder{padding:12px;color:#755e68;font-size:13px}.media-nav{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:7px;font-size:12px;color:#795866}.media-nav button{padding:5px 12px;background:#f7dce7;color:#80123d;border-radius:8px}.media-toggle{display:block;margin:8px auto 0;padding:8px 14px;background:#fce2ec;color:#8b1741;border:1px solid #eab1c7;border-radius:10px;font-size:13px;font-weight:bold}.precio{color:var(--pink);font-weight:bold}.btn{display:inline-block;margin:4px 0 5px;background:var(--green);border-radius:5px;padding:10px 12px}
 .whatsapp{position:fixed;bottom:20px;right:20px;background:var(--green);color:white;padding:15px;border-radius:50%;text-decoration:none;z-index:3;box-shadow:0 4px 12px #0003}
-#visor{position:fixed;inset:0;background:#000e;z-index:15;display:flex;align-items:center;justify-content:center;padding:20px}#visor[hidden]{display:none}#visor img{max-width:95%;max-height:90vh;object-fit:contain;border-radius:10px}#cerrar{position:absolute;top:15px;right:15px;background:#fff;color:#222;font-size:22px}
+#visor{position:fixed;inset:0;background:#000e;z-index:15;display:flex;align-items:center;justify-content:center;padding:20px}#visor[hidden]{display:none}#visor img,#visor video{max-width:95%;max-height:90vh;object-fit:contain;border-radius:10px}#visor video{height:90vh;height:90dvh;width:auto;background:#161014}#visor [hidden]{display:none}#cerrar{z-index:2}#cerrar{position:absolute;top:15px;right:15px;background:#fff;color:#222;font-size:22px}
 .editor{max-width:1150px;margin:20px auto 10px;background:white;border:1px solid var(--line);border-radius:15px;padding:clamp(12px,3vw,25px);box-shadow:0 8px 25px #d33f7b15}.editor[hidden],#abrirEditor[hidden]{display:none}.editor h2{margin:0 0 7px;color:var(--dark)}.editor p{line-height:1.45}.editor .muted{color:#795866;font-size:13px}.editor-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.secondary{background:#fce3ed;color:#8b1741}.outline{background:white;color:var(--dark);border:1px solid var(--line)}.danger{background:#fff0ef;color:#a82037;border:1px solid #f1c9ce}.editor-grid{display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,2fr);gap:18px;margin-top:20px}.editor-list{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px}.list-button{display:block;width:100%;text-align:left;border-radius:7px;margin:3px 0;background:#fff;color:var(--ink);padding:10px;overflow-wrap:anywhere}.list-button.active{background:#fce1ec;color:var(--dark);font-weight:bold}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:bold}.field.wide{grid-column:1/-1}.field input,.field select{width:100%;min-width:0;border:1px solid #d9c5ce;background:#fff;border-radius:7px;padding:10px;color:var(--ink)}.drop{display:block;border:2px dashed #eab1c7;background:#fff7fa;text-align:center;border-radius:10px;padding:20px 10px;cursor:pointer;color:var(--dark);margin:12px 0}.drop.dragging{border-color:var(--pink);background:#ffe1ed}.drop input{position:absolute;width:1px;height:1px;opacity:0}.drop:focus-within{outline:3px solid #b4407a}.drop strong{display:block;margin-bottom:6px}.media-edit{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.media-tile{border:1px solid var(--line);border-radius:10px;padding:7px;min-width:0}.media-tile .media-frame{aspect-ratio:4/3}.media-tile .file-name{font-size:11px;overflow-wrap:anywhere;margin:6px 0}.media-tile .actions{gap:4px}.media-tile button{padding:6px 9px;font-size:12px;border-radius:6px}.status{background:#fceaf1;border-radius:8px;padding:10px 12px;font-size:13px;color:#7b1740;margin-top:12px;overflow-wrap:anywhere}.cover-controls{border-top:1px solid var(--line);padding-top:14px;margin-top:20px}.cover-controls h3{margin:0}.cover-preview{max-width:180px;max-height:85px;object-fit:contain;display:block;margin:10px 0}.editor-entry{text-align:center;margin:12px}.editor-entry button{background:white;color:var(--dark);border:1px solid var(--line)}.empty{grid-column:1/-1;text-align:center;color:#795866;padding:25px}.hint{font-size:12px;color:#795866}
 @media(max-width:650px){.editor{margin:12px 8px}.editor-grid{grid-template-columns:1fr}.editor-list{max-height:180px}.form-grid{grid-template-columns:1fr}.container{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:10px}.producto{padding:7px}.producto h3{font-size:14px}.btn{font-size:12px}.categorias button{padding:9px 12px}.whatsapp{bottom:12px;right:12px}}
 </style>
@@ -47,7 +47,7 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
 <nav class="categorias" aria-label="Categorías"><button data-filtro="todos" aria-pressed="true">Todos</button><button data-filtro="flores" aria-pressed="false">Flores</button><button data-filtro="peluches" aria-pressed="false">Peluches</button><button data-filtro="cajas" aria-pressed="false">Cajas</button></nav>
 <main id="catalogo" class="container"></main>
 <a class="whatsapp" href="https://wa.me/51971060461?text=Hola,%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">💬</a>
-<div id="visor" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button id="cerrar" aria-label="Cerrar imagen">×</button><img id="imagen-grande" alt="Imagen del producto"></div>
+<div id="visor" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button id="cerrar" aria-label="Cerrar imagen">×</button><img id="imagen-grande" alt="Imagen del producto" hidden><video id="video-grande" controls playsinline preload="none" aria-label="Video del producto" hidden></video></div>
 <script id="catalog-data" type="application/json">{
   "cover": "portada.jpg",
   "nextId": 18,
@@ -62,6 +62,10 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
         {
           "kind": "image",
           "path": "producto1.jpg"
+        },
+        {
+          "kind": "video",
+          "path": "videos/Gisselle_Details_Producto_01.mp4"
         }
       ]
     },
@@ -75,6 +79,10 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
         {
           "kind": "image",
           "path": "producto2.jpg"
+        },
+        {
+          "kind": "video",
+          "path": "videos/Gisselle_Details_Producto_02.mp4"
         }
       ]
     },
@@ -88,6 +96,10 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
         {
           "kind": "image",
           "path": "producto3.jpg"
+        },
+        {
+          "kind": "video",
+          "path": "videos/Gisselle_Details_Producto_03.mp4"
         }
       ]
     },
@@ -101,6 +113,10 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
         {
           "kind": "image",
           "path": "producto4.jpg"
+        },
+        {
+          "kind": "video",
+          "path": "videos/Gisselle_Details_Producto_04.mp4"
         }
       ]
     },
@@ -114,6 +130,10 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
         {
           "kind": "image",
           "path": "producto5.jpg"
+        },
+        {
+          "kind": "video",
+          "path": "videos/Gisselle_Details_Producto_05.mp4"
         }
       ]
     },
@@ -127,6 +147,10 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
         {
           "kind": "image",
           "path": "producto6.jpg"
+        },
+        {
+          "kind": "video",
+          "path": "videos/Gisselle_Details_Producto_06.mp4"
         }
       ]
     },
@@ -140,6 +164,10 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
         {
           "kind": "image",
           "path": "producto7.jpg"
+        },
+        {
+          "kind": "video",
+          "path": "videos/Gisselle_Details_Producto_07.mp4"
         }
       ]
     },
@@ -153,6 +181,10 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
         {
           "kind": "image",
           "path": "producto8.jpg"
+        },
+        {
+          "kind": "video",
+          "path": "videos/Gisselle_Details_Producto_08.mp4"
         }
       ]
     },
@@ -166,6 +198,10 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
         {
           "kind": "image",
           "path": "producto9.jpg"
+        },
+        {
+          "kind": "video",
+          "path": "videos/Gisselle_Details_Producto_09.mp4"
         }
       ]
     },
@@ -179,6 +215,10 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
         {
           "kind": "image",
           "path": "producto10.jpg"
+        },
+        {
+          "kind": "video",
+          "path": "videos/Gisselle_Details_Producto_10.mp4"
         }
       ]
     },
@@ -192,6 +232,10 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
         {
           "kind": "image",
           "path": "producto11.jpg"
+        },
+        {
+          "kind": "video",
+          "path": "videos/Gisselle_Details_Producto_11.mp4"
         }
       ]
     },
@@ -205,6 +249,10 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
         {
           "kind": "image",
           "path": "producto12.jpg"
+        },
+        {
+          "kind": "video",
+          "path": "videos/Gisselle_Details_Producto_12.mp4"
         }
       ]
     },
@@ -218,6 +266,10 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
         {
           "kind": "image",
           "path": "producto13.jpg"
+        },
+        {
+          "kind": "video",
+          "path": "videos/Gisselle_Details_Producto_13.mp4"
         }
       ]
     },
@@ -231,6 +283,10 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
         {
           "kind": "image",
           "path": "producto14.jpg"
+        },
+        {
+          "kind": "video",
+          "path": "videos/Gisselle_Details_Producto_14.mp4"
         }
       ]
     },
@@ -244,6 +300,10 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
         {
           "kind": "image",
           "path": "producto15.jpg"
+        },
+        {
+          "kind": "video",
+          "path": "videos/Gisselle_Details_Producto_15.mp4"
         }
       ]
     },
@@ -257,6 +317,10 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
         {
           "kind": "image",
           "path": "producto16.jpg"
+        },
+        {
+          "kind": "video",
+          "path": "videos/Gisselle_Details_Producto_16.mp4"
         }
       ]
     },
@@ -270,6 +334,10 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
         {
           "kind": "image",
           "path": "producto17.jpg"
+        },
+        {
+          "kind": "video",
+          "path": "videos/Gisselle_Details_Producto_17.mp4"
         }
       ]
     }
@@ -294,13 +362,15 @@ function cover(){for(const id of ['portada','portadaEdit']){const img=$(id);if(d
 function frame(item,zoom=false){const box=el('div','media-frame');if(!item){box.append(el('span','placeholder','Sin foto o video'));return box}
  if(item.kind==='video'){const v=el('video');v.controls=true;v.preload='metadata';v.playsInline=true;v.src=source(item.path);v.onerror=()=>{if(local&&!pending.has(item.path)&&v.getAttribute('src')!==base+item.path){v.src=base+item.path;return}v.hidden=true;box.append(el('span','placeholder','Video no disponible'))};box.append(v)}
  else{const img=el('img');img.alt='Foto del producto';if(zoom){img.tabIndex=0;img.onclick=()=>show(img.src);img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(img.src)}}}box.append(img);imagePath(img,item.path,()=>{img.remove();box.append(el('span','placeholder','Foto no disponible'))})}return box}
-function show(src){$('imagen-grande').src=src;$('visor').hidden=false;$('cerrar').focus()}
-function close(){ $('visor').hidden=true;$('imagen-grande').removeAttribute('src') }
+function stopVideo(){const v=$('video-grande');v.pause();v.onerror=null;v.removeAttribute('src');v.hidden=true;v.load()}
+function show(src){stopVideo();const img=$('imagen-grande');img.hidden=false;img.src=src;$('visor').setAttribute('aria-label','Imagen ampliada');$('visor').hidden=false;$('cerrar').focus()}
+function showVideo(path){const img=$('imagen-grande'),v=$('video-grande');img.hidden=true;img.removeAttribute('src');v.onerror=()=>{if(local&&!pending.has(path)&&v.getAttribute('src')!==base+path){v.src=base+path;v.play().catch(()=>{});return}v.onerror=null};v.hidden=false;v.src=source(path);$('visor').setAttribute('aria-label','Video del producto');$('visor').hidden=false;$('cerrar').focus();v.play().catch(()=>{})}
+function close(){$('visor').hidden=true;$('imagen-grande').hidden=true;$('imagen-grande').removeAttribute('src');stopVideo()}
 $('cerrar').onclick=close;$('visor').onclick=e=>{if(e.target===$('visor'))close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 function whatsapp(p){let msg='Hola 😊 estoy interesado en el producto '+p.id+' - '+p.name+' 💐';if(p.media[0]&&!pending.has(p.media[0].path))msg+='\n\n'+(p.media[0].kind==='video'?'🎥 Video':'📸 Imagen')+' del producto:\n'+base+encodeURI(p.media[0].path);if(p.perfume)msg+='\n\n⚠️ El perfume se vende por separado.\n¿Desea agregar perfume?';return 'https://wa.me/51971060461?text='+encodeURIComponent(msg)}
 function renderCatalog(){const root=$('catalogo');root.replaceChildren();for(const p of data.products){if(filter!=='todos'&&p.category!==filter)continue;const card=el('article','producto');let i=0;const display=el('div');const nav=el('div','media-nav');const count=el('span');function update(){display.replaceChildren(frame(p.media[i],true));count.textContent=(i+1)+' / '+p.media.length}
  if(p.media.length>1){const prev=el('button','','‹');prev.setAttribute('aria-label','Anterior');prev.onclick=()=>{i=(i-1+p.media.length)%p.media.length;update()};const next=el('button','','›');next.setAttribute('aria-label','Siguiente');next.onclick=()=>{i=(i+1)%p.media.length;update()};nav.append(prev,count,next)}
- update();card.append(display);if(p.media.length>1)card.append(nav);card.append(el('h3','',p.name),el('p','precio','S/ '+Number(p.price).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2})));const a=el('a','btn','Pedir por WhatsApp');a.href=whatsapp(p);a.target='_blank';a.rel='noopener';card.append(a);root.append(card)}
+ update();card.append(display);if(p.media.length>1)card.append(nav);const firstVideo=p.media.findIndex(m=>m.kind==='video');if(firstVideo>=0){const watch=el('button','media-toggle','▶ Ver video');watch.setAttribute('aria-label','Ver video del producto '+p.id);watch.onclick=()=>{const m=p.media[i]?.kind==='video'?p.media[i]:p.media[firstVideo];if(m)showVideo(m.path)};card.append(watch)}card.append(el('h3','',p.name),el('p','precio','S/ '+Number(p.price).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2})));const a=el('a','btn','Pedir por WhatsApp');a.href=whatsapp(p);a.target='_blank';a.rel='noopener';card.append(a);root.append(card)}
  if(!root.children.length)root.append(el('p','empty','Por el momento no hay productos en esta categoría.'))}
 document.querySelectorAll('[data-filtro]').forEach(b=>b.onclick=()=>{filter=b.dataset.filtro;document.querySelectorAll('[data-filtro]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderCatalog()});
 function mark(){dirty=true;status('Tienes cambios sin descargar. Cuando termines, pulsa Descargar cambios (.zip).')}
