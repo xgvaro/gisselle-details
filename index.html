@@ -32,7 +32,8 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
 <div class="info nota">*Algunos productos pueden incluir accesorios decorativos. El perfume mostrado es referencial y no está incluido.*</div>
 <nav class="categorias" aria-label="Categorías"><button data-filtro="todos" aria-pressed="true">Todos</button><button data-filtro="flores" aria-pressed="false">Flores</button><button data-filtro="peluches" aria-pressed="false">Peluches</button><button data-filtro="cajas" aria-pressed="false">Cajas</button><button data-filtro="belleza" id="beauty-tab" aria-pressed="false" hidden>Belleza</button></nav>
 <nav id="beauty-subnav" class="categorias beauty-subnav" aria-label="Tipos de belleza" hidden></nav>
-<main id="catalogo" class="container"></main>
+<p id="catalog-status" class="info nota" role="status">Cargando catálogo…</p>
+<main id="catalogo" class="container" aria-busy="true"></main>
 <a class="whatsapp" href="https://wa.me/51971060461?text=Hola,%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">💬</a>
 <div id="visor" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button id="cerrar" aria-label="Cerrar imagen">×</button><img id="imagen-grande" alt="Imagen del producto" hidden><video id="video-grande" controls playsinline preload="none" aria-label="Video del producto" hidden></video></div>
 <script id="catalog-data" type="application/json">{
@@ -337,6 +338,7 @@ const $=id=>document.getElementById(id);
 const data=JSON.parse($('catalog-data').textContent);
 data.beautyEnabled=data.beautyEnabled===true;
 const base='https://xgvaro.github.io/gisselle-details/';
+const api='https://gisselle-details-admin.soaringthistle2048.chatgpt.site';
 const pending=new Map();
 let filter='todos';
 const names={flores:'Flores',peluches:'Peluches',cajas:'Cajas',belleza:'Belleza'};
@@ -356,7 +358,8 @@ function renderBeautyNavigation(){
 }
 const local=location.protocol==='file:';
 function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x}
-function source(path){return pending.get(path)?.url||path}
+function publishedSource(path){return path.startsWith('uploads/')?api+'/media/'+encodeURI(path):base+encodeURI(path)}
+function source(path){return path.startsWith('uploads/')?publishedSource(path):path}
 function imagePath(img,path,onFail){img.onerror=()=>{if(local&&!pending.has(path)&&img.getAttribute('src')!==base+path){img.src=base+path;return}img.onerror=null;if(onFail)onFail();else img.hidden=true};img.hidden=false;img.src=source(path)}
 function cover(){for(const id of ['portada']){const img=$(id);if(data.cover)imagePath(img,data.cover);else img.hidden=true}}
 function frame(item,zoom=false){const box=el('div','media-frame');if(!item){box.append(el('span','placeholder','Sin foto o video'));return box}
@@ -367,14 +370,26 @@ function show(src){stopVideo();const img=$('imagen-grande');img.hidden=false;img
 function showVideo(path){const img=$('imagen-grande'),v=$('video-grande');img.hidden=true;img.removeAttribute('src');v.onerror=()=>{if(local&&!pending.has(path)&&v.getAttribute('src')!==base+path){v.src=base+path;v.play().catch(()=>{});return}v.onerror=null};v.hidden=false;v.src=source(path);$('visor').setAttribute('aria-label','Video del producto');$('visor').hidden=false;$('cerrar').focus();v.play().catch(()=>{})}
 function close(){$('visor').hidden=true;$('imagen-grande').hidden=true;$('imagen-grande').removeAttribute('src');stopVideo()}
 $('cerrar').onclick=close;$('visor').onclick=e=>{if(e.target===$('visor'))close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-function whatsapp(p){let msg='Hola 😊 estoy interesado en el producto '+p.id+' - '+p.name+' 💐';if(p.media[0]&&!pending.has(p.media[0].path))msg+='\n\n'+(p.media[0].kind==='video'?'🎥 Video':'📸 Imagen')+' del producto:\n'+base+encodeURI(p.media[0].path);if(p.perfume&&p.category!=='belleza')msg+='\n\n⚠️ El perfume se vende por separado.\n¿Desea agregar perfume?';return 'https://wa.me/51971060461?text='+encodeURIComponent(msg)}
+function whatsapp(p){let msg='Hola 😊 estoy interesado en el producto '+p.id+' - '+p.name+' 💐';if(p.media[0]&&!pending.has(p.media[0].path))msg+='\n\n'+(p.media[0].kind==='video'?'🎥 Video':'📸 Imagen')+' del producto:\n'+publishedSource(p.media[0].path);if(p.perfume&&p.category!=='belleza')msg+='\n\n⚠️ El perfume se vende por separado.\n¿Desea agregar perfume?';return 'https://wa.me/51971060461?text='+encodeURIComponent(msg)}
 function renderCatalog(){renderBeautyNavigation();const root=$('catalogo');root.replaceChildren();for(const p of data.products){if(p.category==='belleza'&&!data.beautyEnabled)continue;if(filter!=='todos'&&p.category!==filter)continue;if(filter==='belleza'&&beautyTypeFilter!=='todos'&&beautyType(p)!==beautyTypeFilter)continue;const card=el('article','producto');let i=0;const display=el('div');const nav=el('div','media-nav');const count=el('span');function update(){display.replaceChildren(frame(p.media[i],true));count.textContent=(i+1)+' / '+p.media.length}
  if(p.media.length>1){const prev=el('button','','‹');prev.setAttribute('aria-label','Anterior');prev.onclick=()=>{i=(i-1+p.media.length)%p.media.length;update()};const next=el('button','','›');next.setAttribute('aria-label','Siguiente');next.onclick=()=>{i=(i+1)%p.media.length;update()};nav.append(prev,count,next)}
  update();card.append(display);if(p.media.length>1)card.append(nav);const firstVideo=p.media.findIndex(m=>m.kind==='video');if(firstVideo>=0){const watch=el('button','media-toggle','▶ Ver video');watch.setAttribute('aria-label','Ver video del producto '+p.id);watch.onclick=()=>{const m=p.media[i]?.kind==='video'?p.media[i]:p.media[firstVideo];if(m)showVideo(m.path)};card.append(watch)}card.append(el('h3','',p.name),el('p','precio','S/ '+Number(p.price).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2})));const a=el('a','btn','Pedir por WhatsApp');a.href=whatsapp(p);a.target='_blank';a.rel='noopener';card.append(a);root.append(card)}
  if(!root.children.length)root.append(el('p','empty','Por el momento no hay productos en esta categoría.'))}
 document.querySelectorAll('[data-filtro]').forEach(b=>b.onclick=()=>{filter=b.dataset.filtro;beautyTypeFilter='todos';document.querySelectorAll('[data-filtro]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderCatalog()});
 
-cover();renderCatalog();
+async function loadPublishedCatalog(){
+ const message=$('catalog-status'),root=$('catalogo');
+ cover();
+ try{
+  const response=await fetch(api+'/api/catalog',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(8000)});
+  if(!response.ok)throw Error('no catalog');
+  const current=await response.json();
+  if(!current||!Array.isArray(current.products)||typeof current.cover!=='string')throw Error('invalid catalog');
+  Object.assign(data,current);data.beautyEnabled=data.beautyEnabled===true;message.hidden=true;
+ }catch{message.textContent='No se pudo actualizar el catálogo en este momento. Confirma disponibilidad y precios por WhatsApp.';message.hidden=false}
+ cover();renderCatalog();root.setAttribute('aria-busy','false');
+}
+loadPublishedCatalog();
 </script>
 </body>
 </html>
