@@ -30,25 +30,6 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
 <div class="portada"><img id="portada" alt="Portada de Gisselle Details"></div>
 <div class="info">Regalos únicos para momentos especiales ❤️</div>
 <div class="info nota">*Algunos productos pueden incluir accesorios decorativos. El perfume mostrado es referencial y no está incluido.*</div>
-<div class="editor-entry" id="abrirEditor" hidden><button id="abrir">✏️ Editar catálogo</button></div>
-<section id="editor" class="editor" hidden>
-  <div class="editor-head"><div><h2>Editar catálogo</h2><div class="muted">Añade fotos y videos directamente desde tu computadora o celular.</div></div><div class="actions"><button id="exportar">⬇ Descargar cambios (.zip)</button><a class="btn outline" href="https://github.com/xgvaro/gisselle-details/upload/main" target="_blank" rel="noopener">Abrir GitHub para publicar</a><button class="secondary" id="ocultar">Volver al catálogo</button></div></div>
-  <div class="status" id="estado" role="status">Los cambios se previsualizan aquí, no se publican automáticamente. Descarga el ZIP, extráelo y pulsa Abrir GitHub para publicar. Sube todos los archivos extraídos (incluido index.html), confirma el cambio y conserva las fotos anteriores.</div>
-  <div class="editor-grid">
-    <div><div class="actions" style="margin-bottom:8px"><strong>Productos</strong><button id="nuevo" class="secondary">+ Agregar</button></div><div id="lista" class="editor-list"></div></div>
-    <div id="detalle"><div class="form-grid">
-      <label class="field wide">Nombre del producto<input id="nombre" maxlength="120" placeholder="Ej. Ramo de rosas"></label>
-      <label class="field">Precio (S/)<input id="precio" type="number" min="0" max="999999" step="0.01"></label>
-      <label class="field">Categoría<select id="categoria"><option value="flores">Flores</option><option value="peluches">Peluches</option><option value="cajas">Cajas</option><option value="belleza">Belleza y cuidado personal</option></select></label>
-      <label class="field beauty-type-field" id="beauty-type-field" hidden>Tipo de belleza<select id="beauty-type"><option value="colonias">Perfumes y colonias</option><option value="desodorantes">Desodorantes</option><option value="labiales">Labiales</option><option value="maquillaje">Maquillaje</option><option value="cuidado">Cuidado personal</option><option value="otros">Otros</option></select></label>
-      <label class="field wide" id="perfume-field"><span><input type="checkbox" id="perfume" style="width:auto"> Indicar que el perfume se vende por separado</span></label>
-    </div>
-    <label class="drop" id="zona"><strong>＋ Añadir fotos o videos</strong><span class="hint">Haz clic o arrastra varios archivos · JPG, PNG, WebP, GIF, MP4 o WebM</span><input id="archivos" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.gif,.mp4,.webm"></label>
-    <div class="media-edit" id="mediaEditar"></div>
-    <div class="actions" style="margin-top:16px"><button id="eliminar" class="danger">Eliminar producto</button></div></div>
-  </div>
-  <div class="cover-controls"><h3>Portada de la tienda</h3><img id="portadaEdit" class="cover-preview" alt="Vista previa de portada"><label class="field">Cambiar portada <input id="archivoPortada" type="file" accept=".jpg,.jpeg,.png,.webp,.gif"></label></div>
-</section>
 <nav class="categorias" aria-label="Categorías"><button data-filtro="todos" aria-pressed="true">Todos</button><button data-filtro="flores" aria-pressed="false">Flores</button><button data-filtro="peluches" aria-pressed="false">Peluches</button><button data-filtro="cajas" aria-pressed="false">Cajas</button><button data-filtro="belleza" id="beauty-tab" aria-pressed="false" hidden>Belleza</button></nav>
 <nav id="beauty-subnav" class="categorias beauty-subnav" aria-label="Tipos de belleza" hidden></nav>
 <main id="catalogo" class="container"></main>
@@ -352,13 +333,12 @@ button,input,select{font:inherit}button,.btn{cursor:pointer;border:0;border-radi
 }</script>
 <script>
 'use strict';
-const originalHTML='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 const $=id=>document.getElementById(id);
 const data=JSON.parse($('catalog-data').textContent);
 data.beautyEnabled=data.beautyEnabled===true;
 const base='https://xgvaro.github.io/gisselle-details/';
 const pending=new Map();
-let filter='todos', selected=data.products[0]?.id??null, dirty=false, editing=false;
+let filter='todos';
 const names={flores:'Flores',peluches:'Peluches',cajas:'Cajas',belleza:'Belleza'};
 const beautyTypes={colonias:'Perfumes y colonias',desodorantes:'Desodorantes',labiales:'Labiales',maquillaje:'Maquillaje',cuidado:'Cuidado personal',otros:'Otros'};
 let beautyTypeFilter='todos';
@@ -376,11 +356,9 @@ function renderBeautyNavigation(){
 }
 const local=location.protocol==='file:';
 function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x}
-function status(txt){$('estado').textContent=txt}
-function chosen(){return data.products.find(p=>p.id===selected)}
 function source(path){return pending.get(path)?.url||path}
 function imagePath(img,path,onFail){img.onerror=()=>{if(local&&!pending.has(path)&&img.getAttribute('src')!==base+path){img.src=base+path;return}img.onerror=null;if(onFail)onFail();else img.hidden=true};img.hidden=false;img.src=source(path)}
-function cover(){for(const id of ['portada','portadaEdit']){const img=$(id);if(data.cover)imagePath(img,data.cover);else img.hidden=true}}
+function cover(){for(const id of ['portada']){const img=$(id);if(data.cover)imagePath(img,data.cover);else img.hidden=true}}
 function frame(item,zoom=false){const box=el('div','media-frame');if(!item){box.append(el('span','placeholder','Sin foto o video'));return box}
  if(item.kind==='video'){const v=el('video');v.controls=true;v.preload='metadata';v.playsInline=true;v.src=source(item.path);v.onerror=()=>{if(local&&!pending.has(item.path)&&v.getAttribute('src')!==base+item.path){v.src=base+item.path;return}v.hidden=true;box.append(el('span','placeholder','Video no disponible'))};box.append(v)}
  else{const img=el('img');img.alt='Foto del producto';if(zoom){img.tabIndex=0;img.onclick=()=>show(img.src);img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(img.src)}}}box.append(img);imagePath(img,item.path,()=>{img.remove();box.append(el('span','placeholder','Foto no disponible'))})}return box}
@@ -395,41 +373,8 @@ function renderCatalog(){renderBeautyNavigation();const root=$('catalogo');root.
  update();card.append(display);if(p.media.length>1)card.append(nav);const firstVideo=p.media.findIndex(m=>m.kind==='video');if(firstVideo>=0){const watch=el('button','media-toggle','▶ Ver video');watch.setAttribute('aria-label','Ver video del producto '+p.id);watch.onclick=()=>{const m=p.media[i]?.kind==='video'?p.media[i]:p.media[firstVideo];if(m)showVideo(m.path)};card.append(watch)}card.append(el('h3','',p.name),el('p','precio','S/ '+Number(p.price).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2})));const a=el('a','btn','Pedir por WhatsApp');a.href=whatsapp(p);a.target='_blank';a.rel='noopener';card.append(a);root.append(card)}
  if(!root.children.length)root.append(el('p','empty','Por el momento no hay productos en esta categoría.'))}
 document.querySelectorAll('[data-filtro]').forEach(b=>b.onclick=()=>{filter=b.dataset.filtro;beautyTypeFilter='todos';document.querySelectorAll('[data-filtro]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderCatalog()});
-function mark(){dirty=true;status('Tienes cambios sin descargar. Cuando termines, pulsa Descargar cambios (.zip).')}
-function renderBeautyStatus(){const toggle=$('beauty-enabled');if(!toggle)return;toggle.checked=data.beautyEnabled;const count=data.products.filter(p=>p.category==='belleza').length;$('beauty-state').textContent=(data.beautyEnabled?'Visible al publicar':'Oculta al publicar')+' · '+count+' producto'+(count===1?'':'s')}
-function categoryFields(p){const isBeauty=p.category==='belleza';$('beauty-type-field').hidden=!isBeauty;$('perfume-field').hidden=isBeauty;$('beauty-type').value=beautyType(p)}
-function renderList(){renderBeautyStatus();const list=$('lista');list.replaceChildren();for(const p of data.products){const b=el('button','list-button'+(p.id===selected?' active':''),p.id+' · '+p.name+' · S/ '+p.price+(p.category==='belleza'?' · Belleza'+(!data.beautyEnabled?' (oculta)':''):''));b.onclick=()=>{selected=p.id;renderEditor()};list.append(b)}}
-function renderMedia(){const p=chosen(),root=$('mediaEditar');root.replaceChildren();if(!p)return;p.media.forEach((m,i)=>{const tile=el('div','media-tile');tile.append(frame(m),el('p','file-name',(m.kind==='video'?'🎥 ':'📷 ')+m.path));const acts=el('div','actions');const first=el('button','secondary',i===0?'Principal':'Hacer principal');first.disabled=i===0;first.onclick=()=>{p.media.unshift(p.media.splice(i,1)[0]);changed()};const remove=el('button','danger','Quitar');remove.onclick=()=>{p.media.splice(i,1);changed()};acts.append(first,remove);tile.append(acts);root.append(tile)})}
-function renderEditor(){renderList();const p=chosen();$('detalle').hidden=!p;if(!p)return;$('nombre').value=p.name;$('precio').value=p.price;$('categoria').value=p.category;$('perfume').checked=!!p.perfume;categoryFields(p);renderMedia()}
-function changed(){mark();renderMedia();renderList();renderCatalog()}
-function editMode(){editing=true;$('editor').hidden=false;$('abrirEditor').hidden=true;renderEditor();cover()}
-function preview(){editing=false;$('editor').hidden=true;$('abrirEditor').hidden=false;renderCatalog()}
-$('abrir').onclick=editMode;$('ocultar').onclick=preview;
-$('nuevo').onclick=()=>{const id=Math.max(data.nextId||1,...data.products.map(p=>p.id+1));data.nextId=id+1;data.products.push({id,name:'Nuevo producto',price:0,category:'flores',perfume:false,media:[]});selected=id;mark();renderEditor();renderCatalog();$('nombre').focus();$('nombre').select()};
-$('eliminar').onclick=()=>{const p=chosen();if(!p||!confirm('¿Eliminar '+p.name+' del catálogo?'))return;data.products=data.products.filter(x=>x!==p);selected=data.products[0]?.id??null;mark();renderEditor();renderCatalog()};
-$('nombre').oninput=()=>{const p=chosen();if(!p)return;p.name=$('nombre').value;mark();renderList();renderCatalog()};
-$('precio').oninput=()=>{const p=chosen();if(!p||$('precio').value===''||!$('precio').validity.valid)return;p.price=Number($('precio').value);mark();renderList();renderCatalog()};
-$('categoria').onchange=()=>{const p=chosen();if(!p)return;p.category=$('categoria').value;if(p.category==='belleza'&&!Object.hasOwn(beautyTypes,p.beautyType))p.beautyType='otros';categoryFields(p);mark();renderList();renderCatalog()};
-$('beauty-type').onchange=()=>{const p=chosen();if(!p)return;p.beautyType=$('beauty-type').value;mark();renderList();renderCatalog()};
-if($('beauty-enabled'))$('beauty-enabled').onchange=()=>{data.beautyEnabled=$('beauty-enabled').checked;mark();renderBeautyStatus();renderList();renderCatalog()};
-$('perfume').onchange=()=>{chosen().perfume=$('perfume').checked;mark();renderCatalog()};
-function addFile(file,onlyImage=false){const ext=(file.name.match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase();const img=['jpg','jpeg','png','webp','gif'].includes(ext),vid=['mp4','webm'].includes(ext);if(!img&&(!vid||onlyImage))throw Error(file.name+': formato no admitido');if(file.size>24*1024*1024)throw Error(file.name+': supera 24 MB. Reduce su tamaño antes de subir a GitHub.');const unique=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);const path='media-'+unique+'.'+ext;pending.set(path,{file,url:URL.createObjectURL(file)});return {kind:img?'image':'video',path}}
-function addMany(files){const p=chosen();if(!p)return;let errors=[],added=0;for(const file of files){try{p.media.push(addFile(file));added++}catch(e){errors.push(e.message)}}if(added)changed();if(errors.length)status(errors.join(' · ')+(added?' · Archivos válidos añadidos.':''))}
-$('archivos').onchange=e=>{addMany(e.target.files);e.target.value=''};
-const drop=$('zona');drop.ondragover=e=>{e.preventDefault();drop.classList.add('dragging')};drop.ondragleave=()=>drop.classList.remove('dragging');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('dragging');addMany(e.dataTransfer.files)};
-$('archivoPortada').onchange=e=>{const file=e.target.files[0];if(file){try{data.cover=addFile(file,true).path;mark();cover()}catch(err){status(err.message)}}e.target.value=''};
-function htmlForExport(){const json=JSON.stringify(data,null,2).replace(/</g,'\\u003c');return originalHTML.replace(/(<script id="catalog-data" type="application\/json">)[\s\S]*?(<\/script>)/,(_m,a,b)=>a+json+b)}
-// Create a standard, uncompressed ZIP without external dependencies.
-const crcTable=Uint32Array.from({length:256},(_,n)=>{let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0});
-function crc32(bytes){let c=0xffffffff;for(const b of bytes)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0}
-async function makeZip(files){const enc=new TextEncoder(),parts=[],central=[];let offset=0,centralSize=0;for(const entry of files){const name=enc.encode(entry.name),bytes=new Uint8Array(await entry.blob.arrayBuffer()),crc=crc32(bytes);const head=new Uint8Array(30+name.length),h=new DataView(head.buffer);h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint16(12,33,true);h.setUint32(14,crc,true);h.setUint32(18,bytes.length,true);h.setUint32(22,bytes.length,true);h.setUint16(26,name.length,true);head.set(name,30);parts.push(head,entry.blob);
-const cd=new Uint8Array(46+name.length),d=new DataView(cd.buffer);d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x800,true);d.setUint16(14,33,true);d.setUint32(16,crc,true);d.setUint32(20,bytes.length,true);d.setUint32(24,bytes.length,true);d.setUint16(28,name.length,true);d.setUint32(42,offset,true);cd.set(name,46);central.push(cd);centralSize+=cd.length;offset+=head.length+bytes.length}
-const end=new Uint8Array(22),e=new DataView(end.buffer);e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,centralSize,true);e.setUint32(16,offset,true);return new Blob([...parts,...central,end],{type:'application/zip'})}
-$('exportar').onclick=async()=>{if(data.products.some(p=>!p.name.trim())){status('Escribe un nombre para todos los productos antes de descargar.');return}if(chosen()&&(!$('precio').validity.valid||$('precio').value==='')){status('Introduce un precio válido antes de descargar.');return}
- const paths=new Set([data.cover,...data.products.flatMap(p=>p.media.map(m=>m.path))]);const files=[{name:'index.html',blob:new Blob([htmlForExport()],{type:'text/html;charset=utf-8'})}];for(const path of paths){if(pending.has(path))files.push({name:path,blob:pending.get(path).file})}if(files.reduce((a,f)=>a+f.blob.size,0)>350*1024*1024){status('El paquete es demasiado grande. Descarga y publica los archivos en grupos más pequeños, usando el index.html publicado para la siguiente edición.');return}
- $('exportar').disabled=true;status('Preparando paquete…');try{const zip=await makeZip(files);const url=URL.createObjectURL(zip),a=el('a');a.href=url;a.download='gisselle-details-cambios.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);dirty=false;status('Paquete preparado: '+files.length+' archivo(s). Extrae el ZIP y pulsa Abrir GitHub para publicar. Sube todos sus archivos al repositorio, confirma el cambio y conserva los archivos antiguos.')}catch(err){status('No se pudo preparar el paquete: '+err.message)}finally{$('exportar').disabled=false}};
-window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-cover();renderCatalog();if(local||new URLSearchParams(location.search).get('editar')==='1'||location.hash==='#editar'){$('abrirEditor').hidden=false;if(!local||location.hash==='#editar')editMode()}
+
+cover();renderCatalog();
 </script>
 </body>
 </html>
